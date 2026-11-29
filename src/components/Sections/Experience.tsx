@@ -18,7 +18,7 @@ const Experience: React.FC = () => {
       company: 'Google',
       location: 'Remote',
       period: 'May 2026 – October 2026',
-      type: 'Completed',
+      type: 'Internship',
       responsibilities: [
         'Represented Google Gemini on campus and helped students explore its capabilities.',
         'Interacted with students and faculty to introduce them to Google\'s AI tools.',
