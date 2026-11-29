@@ -17,13 +17,13 @@ const Experience: React.FC = () => {
       title: 'Google Student Ambassador',
       company: 'Google',
       location: 'Remote',
-      period: 'May 2026 – Present',
-      type: 'Ongoing',
+      period: 'May 2026 – October 2026',
+      type: 'Completed',
       responsibilities: [
-        'I represent Google Gemini on campus and help students try it out.',
-        'I talk to students and faculty about how they can use Google\'s AI tools.',
-        'I organize workshops and live demos to show what Gemini can do.',
-        'Basically, I\'m the go-to person on campus for anything related to Google AI.'
+        'Represented Google Gemini on campus and helped students explore its capabilities.',
+        'Interacted with students and faculty to introduce them to Google\'s AI tools.',
+        'Organized workshops and live demos to showcase what Gemini could do.',
+        'Served as a campus point of contact for students interested in Google AI and its applications.'
       ]
     },
     {
