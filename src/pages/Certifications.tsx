@@ -1,0 +1,59 @@
+import { Award, Shield } from 'lucide-react';
+import { achievements, certifications } from '../data/certifications';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { Container } from '../components/ui/Container';
+import { PageHeader } from '../components/ui/PageHeader';
+import styles from './Certifications.module.css';
+
+export function Certifications() {
+  useDocumentTitle('Certifications & Achievements');
+
+  return (
+    <section className={styles.section}>
+      <Container>
+        <PageHeader
+          eyebrow="Credentials"
+          title="Certifications & Achievements"
+          description="Completed courses, certifications, job simulations, and platform milestones."
+        />
+
+        <div className={styles.block}>
+          <div className={styles.blockHeader}>
+            <Award size={18} aria-hidden="true" />
+            <h2>Certifications &amp; Training</h2>
+          </div>
+
+          <div className={styles.certGrid}>
+            {certifications.map((cert) => (
+              <article key={cert.id} className={styles.certCard}>
+                <h3 className={styles.certTitle}>{cert.title}</h3>
+                <p className={styles.certIssuer}>{cert.issuer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.block}>
+          <div className={styles.blockHeader}>
+            <Shield size={18} aria-hidden="true" />
+            <h2>Achievements</h2>
+          </div>
+
+          <div className={styles.achievementList}>
+            {achievements.map((item) => (
+              <article key={item.id} className={styles.achievementRow}>
+                <div className={styles.achievementMeta}>
+                  <span className={styles.achievementContext}>{item.context}</span>
+                </div>
+                <div>
+                  <h3 className={styles.achievementTitle}>{item.title}</h3>
+                  <p className={styles.achievementDesc}>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}

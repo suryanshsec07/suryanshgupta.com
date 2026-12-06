@@ -1,0 +1,39 @@
+import { skillCategories } from '../data/skills';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { Container } from '../components/ui/Container';
+import { PageHeader } from '../components/ui/PageHeader';
+import { Tag } from '../components/ui/Tag';
+import styles from './Skills.module.css';
+
+export function Skills() {
+  useDocumentTitle('Skills');
+
+  return (
+    <section className={styles.section}>
+      <Container>
+        <PageHeader
+          eyebrow="Skills"
+          title="Technical Skills"
+          description="Tools, languages, operating systems, and security areas I have worked with across labs and internships."
+        />
+
+        <div className={styles.grid}>
+          {skillCategories.map((category, idx) => (
+            <article key={category.id} className={styles.card}>
+              <div className={styles.cardTop}>
+                <span className={styles.index}>0{idx + 1}</span>
+                <h2 className={styles.title}>{category.title}</h2>
+              </div>
+              <p className={styles.description}>{category.description}</p>
+              <div className={styles.tagList}>
+                {category.items.map((item) => (
+                  <Tag key={item} label={item} />
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}

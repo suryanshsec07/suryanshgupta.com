@@ -1,43 +1,30 @@
-import { useScrollReveal } from './hooks/useScrollReveal';
-import CanvasBackground from './components/Background/CanvasBackground';
-import ScrollProgress from './components/Background/ScrollProgress';
-import Navbar from './components/Layout/Navbar';
-import Footer from './components/Layout/Footer';
-import Hero from './components/Sections/Hero';
-import About from './components/Sections/About';
-import Experience from './components/Sections/Experience';
-import Projects from './components/Sections/Projects';
-import SecurityFocus from './components/Sections/SecurityFocus';
-import Skills from './components/Sections/Skills';
-import Certifications from './components/Sections/Certifications';
-import Achievements from './components/Sections/Achievements';
-import Education from './components/Sections/Education';
-import Contact from './components/Sections/Contact';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Layout } from './components/layout/Layout';
+import { Home } from './pages/Home';
+import { About } from './pages/About';
+import { Projects } from './pages/Projects';
+import { Experience } from './pages/Experience';
+import { Skills } from './pages/Skills';
+import { Certifications } from './pages/Certifications';
+import { Contact } from './pages/Contact';
+import { NotFound } from './pages/NotFound';
 
-function App() {
-  useScrollReveal();
-
+export function App() {
   return (
-    <>
-      <CanvasBackground />
-      <ScrollProgress />
-      <Navbar />
-      
-      <main style={{ position: 'relative', zIndex: 10 }}>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <SecurityFocus />
-        <Skills />
-        <Certifications />
-        <Achievements />
-        <Education />
-        <Contact />
-      </main>
-
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/experience" element={<Experience />} />
+          <Route path="/skills" element={<Skills />} />
+          <Route path="/certifications" element={<Certifications />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
   );
 }
 
