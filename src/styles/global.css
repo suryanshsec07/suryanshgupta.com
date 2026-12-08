@@ -94,7 +94,18 @@ svg {
 @keyframes pageFadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(16px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes staggerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -102,8 +113,28 @@ svg {
   }
 }
 
+@keyframes routeSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.95;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
 .page-enter {
-  animation: pageFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pageFadeIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-item {
+  animation: staggerReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--stagger-index, 0) * 90ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -111,13 +142,16 @@ svg {
     scroll-behavior: auto;
   }
 
-  .page-enter {
-    animation: none;
+  .page-enter,
+  .stagger-item {
+    animation: none !important;
   }
 
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

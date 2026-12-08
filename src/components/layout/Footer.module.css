@@ -35,13 +35,19 @@
   transition:
     color var(--transition-fast),
     border-color var(--transition-fast),
-    background-color var(--transition-fast);
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .iconLink:hover {
   color: var(--text-primary);
   border-color: var(--border-hover);
   background-color: var(--bg-subtle);
+  transform: translateY(-2px);
+}
+
+.iconLink:active {
+  transform: translateY(0) scale(0.94);
 }
 
 @media (max-width: 640px) {

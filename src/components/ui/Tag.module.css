@@ -10,10 +10,24 @@
   font-weight: 400;
   color: var(--text-secondary);
   line-height: 1.4;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.tag:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
 }
 
 .accent {
   background-color: var(--accent-tint);
   border-color: rgba(59, 130, 246, 0.25);
   color: var(--accent-hover);
+}
+
+.accent:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  color: var(--text-primary);
 }

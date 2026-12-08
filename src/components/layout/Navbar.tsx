@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Download, Menu, X } from 'lucide-react';
 import { profile } from '../../data/profile';
@@ -19,6 +19,47 @@ const navItems = [
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const hasMeasuredRef = useRef(false);
+  const [indicator, setIndicator] = useState({
+    left: 0,
+    width: 0,
+    visible: false,
+    animate: false,
+  });
+
+  const updateIndicator = useCallback(() => {
+    const navEl = desktopNavRef.current;
+    if (!navEl) return;
+
+    const activeEl = navEl.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!activeEl) {
+      setIndicator((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      hasMeasuredRef.current = true;
+      return;
+    }
+
+    const nextLeft = activeEl.offsetLeft;
+    const nextWidth = activeEl.offsetWidth;
+    const shouldAnimate = hasMeasuredRef.current;
+    hasMeasuredRef.current = true;
+
+    setIndicator({
+      left: nextLeft,
+      width: nextWidth,
+      visible: true,
+      animate: shouldAnimate,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    updateIndicator();
+  }, [pathname, updateIndicator]);
+
+  useEffect(() => {
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [updateIndicator]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -47,7 +88,16 @@ export function Navbar() {
           <span className={styles.brandName}>{profile.name}</span>
         </NavLink>
 
-        <nav className={styles.desktopNav} aria-label="Primary navigation">
+        <nav ref={desktopNavRef} className={styles.desktopNav} aria-label="Primary navigation">
+          <span
+            aria-hidden="true"
+            className={`${styles.navIndicator} ${indicator.animate ? styles.navIndicatorAnimated : ''}`}
+            style={{
+              width: `${indicator.width}px`,
+              transform: `translateX(${indicator.left}px)`,
+              opacity: indicator.visible ? 1 : 0,
+            }}
+          />
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -82,43 +132,48 @@ export function Navbar() {
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            <span className={`${styles.menuIconWrap} ${menuOpen ? styles.menuIconOpen : ''}`}>
+              {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </span>
           </button>
         </div>
       </Container>
 
-      {menuOpen && (
-        <div id="mobile-navigation" className={styles.mobileDrawer}>
-          <Container>
-            <nav className={styles.mobileNav} aria-label="Mobile navigation">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `${styles.mobileLink} ${isActive ? styles.mobileActiveLink : ''}`.trim()
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <div className={styles.mobileResumeWrap}>
-                <Button
-                  href={profile.resumePath}
-                  download="Suryansh_Gupta_Resume.pdf"
-                  variant="secondary"
-                  size="md"
-                  className={styles.mobileResumeBtn}
-                >
-                  <Download size={16} aria-hidden="true" />
-                  <span>Download Resume (PDF)</span>
-                </Button>
-              </div>
-            </nav>
-          </Container>
-        </div>
-      )}
+      <div
+        id="mobile-navigation"
+        aria-hidden={!menuOpen}
+        className={`${styles.mobileDrawer} ${menuOpen ? styles.mobileDrawerOpen : ''}`}
+      >
+        <Container>
+          <nav className={styles.mobileNav} aria-label="Mobile navigation">
+            {navItems.map((item, idx) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                style={{ transitionDelay: menuOpen ? `${idx * 45}ms` : '0ms' }}
+                className={({ isActive }) =>
+                  `${styles.mobileLink} ${isActive ? styles.mobileActiveLink : ''}`.trim()
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <div className={styles.mobileResumeWrap}>
+              <Button
+                href={profile.resumePath}
+                download="Suryansh_Gupta_Resume.pdf"
+                variant="secondary"
+                size="md"
+                className={styles.mobileResumeBtn}
+              >
+                <Download size={16} aria-hidden="true" />
+                <span>Download Resume (PDF)</span>
+              </Button>
+            </div>
+          </nav>
+        </Container>
+      </div>
     </header>
   );
 }

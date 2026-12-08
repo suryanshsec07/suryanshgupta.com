@@ -36,11 +36,25 @@
   font-size: 0.8125rem;
   color: var(--accent-hover);
   white-space: nowrap;
-  transition: color var(--transition-fast);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.moreLink svg {
+  transition: transform var(--transition-fast);
 }
 
 .moreLink:hover {
   color: var(--text-primary);
+}
+
+.moreLink:hover svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+.moreLink:active {
+  transform: scale(0.97);
 }
 
 @media (max-width: 860px) {

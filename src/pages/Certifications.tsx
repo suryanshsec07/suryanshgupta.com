@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Award, Shield } from 'lucide-react';
 import { achievements, certifications } from '../data/certifications';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -24,8 +25,12 @@ export function Certifications() {
           </div>
 
           <div className={styles.certGrid}>
-            {certifications.map((cert) => (
-              <article key={cert.id} className={styles.certCard}>
+            {certifications.map((cert, idx) => (
+              <article
+                key={cert.id}
+                className={`${styles.certCard} stagger-item`}
+                style={{ '--stagger-index': idx + 1 } as CSSProperties}
+              >
                 <h3 className={styles.certTitle}>{cert.title}</h3>
                 <p className={styles.certIssuer}>{cert.issuer}</p>
               </article>
@@ -40,8 +45,12 @@ export function Certifications() {
           </div>
 
           <div className={styles.achievementList}>
-            {achievements.map((item) => (
-              <article key={item.id} className={styles.achievementRow}>
+            {achievements.map((item, idx) => (
+              <article
+                key={item.id}
+                className={`${styles.achievementRow} stagger-item`}
+                style={{ '--stagger-index': idx + certifications.length + 1 } as CSSProperties}
+              >
                 <div className={styles.achievementMeta}>
                   <span className={styles.achievementContext}>{item.context}</span>
                 </div>

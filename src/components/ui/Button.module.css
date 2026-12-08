@@ -11,13 +11,23 @@
     background-color var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast),
+    box-shadow var(--transition-fast),
     transform var(--transition-fast);
   white-space: nowrap;
+}
+
+.button svg {
+  transition: transform var(--transition-fast);
 }
 
 .button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97) !important;
+  transition-duration: 140ms;
 }
 
 .md {
@@ -40,6 +50,11 @@
 .primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
   transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.28);
+}
+
+.primary:hover:not(:disabled) svg {
+  transform: translateX(2px);
 }
 
 .secondary {
@@ -52,6 +67,7 @@
   background-color: var(--bg-subtle);
   border-color: var(--border-hover);
   transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
 }
 
 .ghost {
@@ -64,4 +80,5 @@
   color: var(--text-primary);
   border-color: var(--border-hover);
   background-color: var(--bg-elevated);
+  transform: translateY(-1px);
 }

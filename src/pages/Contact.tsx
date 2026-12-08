@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
+import type { CSSProperties, FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import { profile } from '../data/profile';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -80,13 +80,16 @@ export function Contact() {
 
         <div className={styles.layout}>
           <div className={styles.channels}>
-            <div className={styles.channelCard}>
+            <div
+              className={`${styles.channelCard} stagger-item`}
+              style={{ '--stagger-index': 1 } as CSSProperties}
+            >
               <div className={styles.channelTop}>
                 <span className={styles.channelLabel}>Email</span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className={styles.copyBtn}
+                  className={`${styles.copyBtn} ${copiedEmail ? styles.copyBtnCopied : ''}`.trim()}
                   aria-label="Copy email address"
                 >
                   {copiedEmail ? (
@@ -112,7 +115,8 @@ export function Contact() {
               href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.socialCard}
+              className={`${styles.socialCard} stagger-item`}
+              style={{ '--stagger-index': 2 } as CSSProperties}
             >
               <div className={styles.socialLeft}>
                 <Linkedin size={18} aria-hidden="true" />
@@ -128,7 +132,8 @@ export function Contact() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.socialCard}
+              className={`${styles.socialCard} stagger-item`}
+              style={{ '--stagger-index': 3 } as CSSProperties}
             >
               <div className={styles.socialLeft}>
                 <Github size={18} aria-hidden="true" />
@@ -140,13 +145,21 @@ export function Contact() {
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
 
-            <div className={styles.locationCard}>
+            <div
+              className={`${styles.locationCard} stagger-item`}
+              style={{ '--stagger-index': 4 } as CSSProperties}
+            >
               <MapPin size={17} aria-hidden="true" />
               <span>{profile.location}</span>
             </div>
           </div>
 
-          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+          <form
+            className={`${styles.form} stagger-item`}
+            style={{ '--stagger-index': 2 } as CSSProperties}
+            onSubmit={handleSubmit}
+            noValidate
+          >
             <h2 className={styles.formTitle}>Compose a Message</h2>
             <p className={styles.formSubtitle}>
               This form does not submit through a backend server. Clicking below opens a pre-filled

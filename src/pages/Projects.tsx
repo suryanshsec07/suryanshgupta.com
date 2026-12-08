@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { projects } from '../data/projects';
 import { profile } from '../data/profile';
@@ -20,12 +21,21 @@ export function Projects() {
         />
 
         <div className={styles.grid}>
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {projects.map((project, idx) => (
+            <div
+              key={project.id}
+              className="stagger-item"
+              style={{ '--stagger-index': idx + 1 } as CSSProperties}
+            >
+              <ProjectCard project={project} />
+            </div>
           ))}
         </div>
 
-        <div className={styles.moreBox}>
+        <div
+          className={`${styles.moreBox} stagger-item`}
+          style={{ '--stagger-index': projects.length + 1 } as CSSProperties}
+        >
           <div className={styles.moreText}>
             <Github size={18} aria-hidden="true" />
             <span>Additional repositories and ongoing lab scripts are published on GitHub.</span>

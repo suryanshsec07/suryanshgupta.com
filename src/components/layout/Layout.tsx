@@ -21,6 +21,7 @@ export function Layout({ children }: LayoutProps) {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
+      <div key={`bar-${pathname}`} className={styles.routeProgress} aria-hidden="true" />
       <Navbar />
       <main id="main-content" className={styles.main}>
         <div key={pathname} className="page-enter">

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Github, Linkedin, MapPin } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
@@ -107,8 +108,13 @@ export function Home() {
       <section className={styles.indexSection} aria-label="Portfolio overview">
         <Container>
           <div className={styles.indexGrid}>
-            {quickSections.map((item) => (
-              <Link key={item.to} to={item.to} className={styles.indexCard}>
+            {quickSections.map((item, idx) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`${styles.indexCard} stagger-item`}
+                style={{ '--stagger-index': idx + 2 } as CSSProperties}
+              >
                 <div className={styles.indexTop}>
                   <span className={styles.indexNumber}>{item.index}</span>
                   <ArrowRight size={16} className={styles.indexArrow} aria-hidden="true" />

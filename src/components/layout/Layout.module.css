@@ -7,3 +7,23 @@
 .main {
   flex: 1;
 }
+
+.routeProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 250;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-hover));
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.55);
+  animation: routeSweep 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routeProgress {
+    display: none;
+  }
+}

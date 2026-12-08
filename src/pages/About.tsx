@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Download, GraduationCap, MapPin, ShieldCheck } from 'lucide-react';
 import { profile } from '../data/profile';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -20,15 +21,22 @@ export function About() {
 
         <div className={styles.layout}>
           <div className={styles.narrative}>
-            {profile.about.paragraphs.map((paragraph) => (
-              <p key={paragraph} className={styles.paragraph}>
+            {profile.about.paragraphs.map((paragraph, idx) => (
+              <p
+                key={paragraph}
+                className={`${styles.paragraph} stagger-item`}
+                style={{ '--stagger-index': idx + 1 } as CSSProperties}
+              >
                 {paragraph}
               </p>
             ))}
           </div>
 
           <aside className={styles.sidebar} aria-label="Education and focus details">
-            <div className={styles.card}>
+            <div
+              className={`${styles.card} stagger-item`}
+              style={{ '--stagger-index': 2 } as CSSProperties}
+            >
               <div className={styles.cardHeading}>
                 <GraduationCap size={18} aria-hidden="true" />
                 <h2>Education</h2>
@@ -44,7 +52,10 @@ export function About() {
               </div>
             </div>
 
-            <div className={styles.card}>
+            <div
+              className={`${styles.card} stagger-item`}
+              style={{ '--stagger-index': 3 } as CSSProperties}
+            >
               <div className={styles.cardHeading}>
                 <ShieldCheck size={18} aria-hidden="true" />
                 <h2>Areas of Focus</h2>

@@ -1,4 +1,5 @@
 .card {
+  height: 100%;
   display: flex;
   flex-direction: column;
   padding: 28px;
@@ -7,14 +8,14 @@
   border-radius: var(--radius-md);
   transition:
     border-color var(--transition-fast),
-    transform var(--transition-fast),
-    box-shadow var(--transition-fast);
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
 }
 
 .card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .topRow {
@@ -59,13 +60,27 @@
   transition:
     color var(--transition-fast),
     border-color var(--transition-fast),
-    background-color var(--transition-fast);
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.iconLink svg:last-child {
+  transition: transform var(--transition-fast);
 }
 
 .iconLink:hover {
   color: var(--text-primary);
   border-color: var(--accent-primary);
   background-color: var(--accent-tint);
+  transform: translateY(-1px);
+}
+
+.iconLink:hover svg:last-child {
+  transform: translate(1.5px, -1.5px);
+}
+
+.iconLink:active {
+  transform: translateY(0) scale(0.96);
 }
 
 .title {

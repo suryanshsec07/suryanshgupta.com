@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { skillCategories } from '../data/skills';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
@@ -19,7 +20,11 @@ export function Skills() {
 
         <div className={styles.grid}>
           {skillCategories.map((category, idx) => (
-            <article key={category.id} className={styles.card}>
+            <article
+              key={category.id}
+              className={`${styles.card} stagger-item`}
+              style={{ '--stagger-index': idx + 1 } as CSSProperties}
+            >
               <div className={styles.cardTop}>
                 <span className={styles.index}>0{idx + 1}</span>
                 <h2 className={styles.title}>{category.title}</h2>

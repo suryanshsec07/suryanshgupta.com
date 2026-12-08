@@ -25,6 +25,16 @@
   letter-spacing: -0.01em;
   color: var(--text-primary);
   flex-shrink: 0;
+  transition: transform var(--transition-press), opacity var(--transition-fast);
+}
+
+.brand:hover .monogram {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.25);
+}
+
+.brand:active {
+  transform: scale(0.97);
 }
 
 .monogram {
@@ -40,37 +50,30 @@
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--accent-primary);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .desktopNav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.navLink {
-  position: relative;
-  padding: 6px 10px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+.navIndicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
   border-radius: var(--radius-sm);
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast);
-}
-
-.navLink:hover {
-  color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.03);
-}
-
-.activeLink {
-  color: var(--text-primary);
   background-color: var(--accent-tint);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.activeLink::after {
+.navIndicator::after {
   content: '';
   position: absolute;
   left: 10px;
@@ -79,6 +82,44 @@
   height: 1.5px;
   background-color: var(--accent-primary);
   border-radius: 1px;
+}
+
+.navIndicatorAnimated {
+  transition:
+    transform var(--transition-smooth),
+    width var(--transition-smooth),
+    opacity var(--transition-fast);
+}
+
+.navLink {
+  position: relative;
+  z-index: 1;
+  padding: 6px 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-press);
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.navLink:active {
+  transform: scale(0.96);
+}
+
+.activeLink {
+  color: var(--text-primary);
+}
+
+.activeLink:hover {
+  background-color: transparent;
 }
 
 .actions {
@@ -99,11 +140,28 @@
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   cursor: pointer;
-  transition: border-color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-press);
 }
 
 .menuButton:hover {
   border-color: var(--border-hover);
+  background-color: var(--bg-subtle);
+}
+
+.menuButton:active {
+  transform: scale(0.94);
+}
+
+.menuIconWrap {
+  display: inline-flex;
+  transition: transform var(--transition-fast);
+}
+
+.menuIconOpen {
+  transform: rotate(90deg);
 }
 
 .mobileDrawer {
@@ -118,6 +176,25 @@
   border-bottom: 1px solid var(--border-subtle);
   padding-block: 16px 24px;
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-10px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 380ms;
+}
+
+.mobileDrawerOpen {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
 }
 
 .mobileNav {
@@ -135,14 +212,27 @@
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--text-secondary);
+  opacity: 0;
+  transform: translateX(-8px);
   transition:
     background-color var(--transition-fast),
-    color var(--transition-fast);
+    color var(--transition-fast),
+    opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobileDrawerOpen .mobileLink {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .mobileLink:hover {
   color: var(--text-primary);
   background-color: var(--bg-elevated);
+}
+
+.mobileLink:active {
+  transform: scale(0.985);
 }
 
 .mobileActiveLink {

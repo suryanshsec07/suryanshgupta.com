@@ -15,11 +15,16 @@
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition-fast);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
 }
 
 .card:hover {
   border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
 }
 
 .cardTop {

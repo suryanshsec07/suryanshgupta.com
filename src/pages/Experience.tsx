@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Briefcase, MapPin } from 'lucide-react';
 import { experiences } from '../data/experience';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -19,8 +20,12 @@ export function Experience() {
         />
 
         <div className={styles.timeline}>
-          {experiences.map((exp) => (
-            <article key={exp.id} className={styles.row}>
+          {experiences.map((exp, idx) => (
+            <article
+              key={exp.id}
+              className={`${styles.row} stagger-item`}
+              style={{ '--stagger-index': idx + 1 } as CSSProperties}
+            >
               <div className={styles.metaColumn}>
                 <div className={styles.durationRow}>
                   {exp.isCurrent && <span className={styles.activeDot} aria-hidden="true" />}
