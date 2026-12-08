@@ -12,19 +12,6 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
-    id: 'uptoskills',
-    role: 'CyberSecurity Intern',
-    organization: 'UptoSkills',
-    type: 'Internship',
-    duration: 'December 2026 – Present',
-    location: 'Remote',
-    isCurrent: true,
-    responsibilities: [
-      'Applying core cybersecurity concepts to hands-on tasks and practical scenarios.',
-    ],
-    tools: ['Network Security', 'Security Fundamentals'],
-  },
-  {
     id: 'campus-connect',
     role: 'Mentor',
     organization: 'Campus Connect',

@@ -49,7 +49,7 @@ export const profile: ProfileData = {
     paragraphs: [
       'I am a B.Tech Information Technology student at Ajay Kumar Garg Engineering College in Ghaziabad, Uttar Pradesh, with a primary focus on cybersecurity, network security, and defensive security fundamentals.',
       'I prefer learning by working directly with tools and environments—mapping hosts and open services with Nmap, inspecting TCP/IP packet captures in Wireshark, exploring client-side and web application vulnerabilities, and writing utility scripts in Python.',
-      'Through internships with VOIS – Edunet Foundation, NetworkWalks, and UptoSkills, I have applied security concepts to structured lab assessments, including evaluating a simulated hospital web application for reconnaissance exposure, SQL Injection, and authentication flaws.',
+      'Through internships with VOIS – Edunet Foundation and NetworkWalks, I have applied security concepts to structured lab assessments, including evaluating a simulated hospital web application for reconnaissance exposure, SQL Injection, and authentication flaws.',
       'Outside security coursework, I served as a Google Gemini Student Ambassador from May to October 2026, organizing campus demonstrations and helping students find practical uses for AI tools. Going forward, I am continuing to build my foundation in SOC workflows, network security, and cloud security.',
     ],
     focusAreas: [
