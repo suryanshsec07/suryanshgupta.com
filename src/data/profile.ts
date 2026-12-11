@@ -27,7 +27,7 @@ export interface ProfileData {
 export const profile: ProfileData = {
   name: 'Suryansh Gupta',
   initials: 'SG',
-  eyebrow: 'Cybersecurity Blue Team/SOC',
+  eyebrow: 'Open to Work',
   headline: 'Focused on network security, traffic analysis, and web application security.',
   homeIntro:
     'Information Technology undergraduate at AKGEC (online as suryanshsec07) building practical experience in network reconnaissance, packet analysis, and web application security through internships, lab practice, and Python tools.',
