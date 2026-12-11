@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react';
 import { skillCategories } from '../data/skills';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { usePageSeo } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Tag } from '../components/ui/Tag';
 import styles from './Skills.module.css';
 
 export function Skills() {
-  useDocumentTitle('Skills');
+  usePageSeo('skills');
 
   return (
     <section className={styles.section}>
@@ -15,7 +15,7 @@ export function Skills() {
         <PageHeader
           eyebrow="Skills"
           title="Technical Skills"
-          description="Tools, languages, operating systems, and security areas I have worked with across labs and internships."
+          description="Cybersecurity tools, programming languages, operating systems, and security domains practiced by Suryansh Gupta (suryanshsec07) across labs and internships."
         />
 
         <div className={styles.grid}>

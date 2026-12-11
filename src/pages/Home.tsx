@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Github, Linkedin, MapPin } from 'lucide-react';
 import profilePhoto from '../assets/profile.jpg';
 import { profile } from '../data/profile';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { usePageSeo } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 import styles from './Home.module.css';
@@ -30,7 +30,7 @@ const quickSections = [
 ];
 
 export function Home() {
-  useDocumentTitle();
+  usePageSeo('home');
 
   return (
     <div className={styles.page}>
@@ -64,7 +64,7 @@ export function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialLink}
-                  aria-label="GitHub profile"
+                  aria-label="Suryansh Gupta (suryanshsec07) on GitHub"
                 >
                   <Github size={18} aria-hidden="true" />
                   <span>GitHub</span>
@@ -74,7 +74,7 @@ export function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.socialLink}
-                  aria-label="LinkedIn profile"
+                  aria-label="Suryansh Gupta (suryanshsec07) on LinkedIn"
                 >
                   <Linkedin size={18} aria-hidden="true" />
                   <span>LinkedIn</span>
@@ -97,7 +97,10 @@ export function Home() {
 
               <img
                 src={profilePhoto}
-                alt={profile.name}
+                alt="Suryansh Gupta (suryanshsec07) — Cybersecurity and Information Technology Student"
+                width={460}
+                height={575}
+                decoding="async"
                 className={styles.portraitImage}
               />
             </div>

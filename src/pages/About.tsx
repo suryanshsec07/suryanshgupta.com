@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react';
 import { Download, GraduationCap, MapPin, ShieldCheck } from 'lucide-react';
 import { profile } from '../data/profile';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { usePageSeo } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
 import styles from './About.module.css';
 
 export function About() {
-  useDocumentTitle('About');
+  usePageSeo('about');
 
   return (
     <section className={styles.section}>
@@ -16,7 +16,7 @@ export function About() {
         <PageHeader
           eyebrow="About"
           title="Background & Focus"
-          description="Information Technology student at Ajay Kumar Garg Engineering College focused on network security, web vulnerability testing, and defensive fundamentals."
+          description="Suryansh Gupta (suryanshsec07) — B.Tech Information Technology student at Ajay Kumar Garg Engineering College (AKGEC) focused on network security, web vulnerability testing, and defensive fundamentals."
         />
 
         <div className={styles.layout}>

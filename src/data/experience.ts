@@ -33,7 +33,7 @@ export const experiences: ExperienceItem[] = [
     duration: 'October 2026 – November 2026',
     location: 'Remote',
     responsibilities: [
-      'Practiced reconnaissance, network analysis, and web application security in guided labs.',
+      'Practiced web reconnaissance, network analysis, and web application vulnerability testing in guided cybersecurity labs.',
       'Assessed the simulated MediRoza General Hospital web application for SQL Injection, authentication flaws, exposed directories, and sensitive information disclosure.',
       'Observed how common web security gaps affect real applications and data protection.',
     ],
@@ -61,7 +61,7 @@ export const experiences: ExperienceItem[] = [
     duration: 'March 2026 – April 2026',
     location: 'Remote',
     responsibilities: [
-      'Used Nmap for network reconnaissance and host discovery to identify open ports, running services, and weak spots in lab environments.',
+      'Used Nmap for network reconnaissance, port scanning, and host discovery to identify open ports, running services, and potential exposures in lab environments.',
       'Captured and analyzed TCP/IP traffic with Wireshark to spot unusual traffic patterns.',
       'Completed controlled browser-exploitation labs with BeEF to understand client-side attacks and defenses.',
     ],

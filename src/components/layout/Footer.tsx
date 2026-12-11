@@ -19,7 +19,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.iconLink}
-            aria-label="GitHub profile"
+            aria-label="Suryansh Gupta (suryanshsec07) on GitHub"
           >
             <Github size={17} aria-hidden="true" />
           </a>
@@ -28,7 +28,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className={styles.iconLink}
-            aria-label="LinkedIn profile"
+            aria-label="Suryansh Gupta (suryanshsec07) on LinkedIn"
           >
             <Linkedin size={17} aria-hidden="true" />
           </a>

@@ -1,11 +1,11 @@
 import { ArrowLeft } from 'lucide-react';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { usePageSeo } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 import styles from './NotFound.module.css';
 
 export function NotFound() {
-  useDocumentTitle('Page Not Found');
+  usePageSeo('notFound');
 
   return (
     <section className={styles.section}>

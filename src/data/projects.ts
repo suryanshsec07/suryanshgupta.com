@@ -17,7 +17,7 @@ export const projects: ProjectItem[] = [
     title: 'Network Port Scanner',
     context: 'Personal Project',
     description:
-      'A multithreaded TCP port scanner with a graphical interface designed to scan custom port ranges on target IP addresses and hostnames.',
+      'A multithreaded TCP port scanner built by Suryansh Gupta in Python with a graphical interface designed to scan custom port ranges on target IP addresses and hostnames.',
     highlights: [
       'Uses concurrent threads to scan specified port ranges efficiently across target hosts.',
       'Displays discovered open ports alongside their corresponding service names in real time.',
@@ -33,7 +33,7 @@ export const projects: ProjectItem[] = [
     title: 'Web Application Penetration Testing — MediRoza General Hospital',
     context: 'NetworkWalks Internship Project',
     description:
-      'Authorized security assessment of a simulated hospital web application to examine common vulnerabilities and their impact on sensitive patient data.',
+      'Authorized web application security assessment of a simulated hospital platform conducted during the NetworkWalks internship to examine common vulnerabilities and their impact on sensitive patient data.',
     highlights: [
       'Performed initial website reconnaissance using robots.txt to uncover exposed directories and sensitive information disclosure.',
       'Tested for SQL Injection and authentication security weaknesses, and evaluated PDF password protection on lab reports.',

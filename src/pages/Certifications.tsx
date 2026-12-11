@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react';
 import { Award, Shield } from 'lucide-react';
 import { achievements, certifications } from '../data/certifications';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { usePageSeo } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import styles from './Certifications.module.css';
 
 export function Certifications() {
-  useDocumentTitle('Certifications & Achievements');
+  usePageSeo('certifications');
 
   return (
     <section className={styles.section}>
@@ -15,7 +15,7 @@ export function Certifications() {
         <PageHeader
           eyebrow="Credentials"
           title="Certifications & Achievements"
-          description="Completed courses, certifications, job simulations, and platform milestones."
+          description="Completed cybersecurity courses, certifications, job simulations, and platform achievements by Suryansh Gupta."
         />
 
         <div className={styles.block}>

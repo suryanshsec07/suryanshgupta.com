@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import { profile } from '../data/profile';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { usePageSeo } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
@@ -23,7 +23,7 @@ const initialValues: FormValues = {
 };
 
 export function Contact() {
-  useDocumentTitle('Contact');
+  usePageSeo('contact');
 
   const [values, setValues] = useState<FormValues>(initialValues);
   const [error, setError] = useState<string>('');
@@ -75,7 +75,7 @@ export function Contact() {
         <PageHeader
           eyebrow="Contact"
           title="Get in Touch"
-          description="Reach out for cybersecurity internships, technical discussions, or collaboration."
+          description="Reach out to Suryansh Gupta (suryanshsec07) for cybersecurity internships, technical discussions, or collaboration."
         />
 
         <div className={styles.layout}>

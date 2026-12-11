@@ -1,14 +1,14 @@
 import type { CSSProperties } from 'react';
 import { Briefcase, MapPin } from 'lucide-react';
 import { experiences } from '../data/experience';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { usePageSeo } from '../hooks/useDocumentTitle';
 import { Container } from '../components/ui/Container';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Tag } from '../components/ui/Tag';
 import styles from './Experience.module.css';
 
 export function Experience() {
-  useDocumentTitle('Experience');
+  usePageSeo('experience');
 
   return (
     <section className={styles.section}>
@@ -16,7 +16,7 @@ export function Experience() {
         <PageHeader
           eyebrow="Experience"
           title="Internships & Roles"
-          description="Cybersecurity internships, campus programs, and mentoring experience."
+          description="Cybersecurity internships, campus leadership programs, and AKGEC mentoring experience of Suryansh Gupta."
         />
 
         <div className={styles.timeline}>

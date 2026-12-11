@@ -9,7 +9,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'security-domains',
     title: 'Security Domains',
-    description: 'Core security concepts practiced across internships and controlled lab assessments.',
+    description: 'Core cybersecurity domains practiced across internships and controlled lab assessments.',
     items: [
       'Network Security',
       'Web Application Security',
@@ -22,7 +22,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'security-tools',
     title: 'Security Tools',
-    description: 'Utilities used for reconnaissance, packet inspection, credential auditing, and lab exercises.',
+    description: 'Security utilities used for network reconnaissance, packet inspection, password auditing, and controlled lab exercises.',
     items: ['Nmap', 'Wireshark', 'John the Ripper', 'BeEF'],
   },
   {
