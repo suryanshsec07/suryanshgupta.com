@@ -1,9 +1,17 @@
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface ProjectItem {
   id: string;
   category: string;
   title: string;
   context: string;
   description: string;
+  image?: ProjectImage;
   highlights: string[];
   technologies: string[];
   skills: string[];
@@ -18,6 +26,12 @@ export const projects: ProjectItem[] = [
     context: 'Personal Project',
     description:
       'A multithreaded TCP port scanner built by Suryansh Gupta in Python with a graphical interface designed to scan custom port ranges on target IP addresses and hostnames.',
+    image: {
+      src: '/assets/projects/network-port-scanner.jpg',
+      alt: 'Network Port Scanner Python GUI showing scan settings for target IP or hostname, start and end port range, status indicator, and open ports output panel',
+      width: 1024,
+      height: 733,
+    },
     highlights: [
       'Uses concurrent threads to scan specified port ranges efficiently across target hosts.',
       'Displays discovered open ports alongside their corresponding service names in real time.',
@@ -34,6 +48,12 @@ export const projects: ProjectItem[] = [
     context: 'NetworkWalks Internship Project',
     description:
       'Authorized web application security assessment of a simulated hospital platform conducted during the NetworkWalks internship to examine common vulnerabilities and their impact on sensitive patient data.',
+    image: {
+      src: '/assets/projects/mediroza-patient-portal.jpg',
+      alt: 'MediRoza General Hospital patient portal showing password-protected pathology lab reports assessed during the NetworkWalks web application security internship',
+      width: 1024,
+      height: 496,
+    },
     highlights: [
       'Performed initial website reconnaissance using robots.txt to uncover exposed directories and sensitive information disclosure.',
       'Tested for SQL Injection and authentication security weaknesses, and evaluated PDF password protection on lab reports.',

@@ -31,6 +31,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <h2 className={styles.title}>{project.title}</h2>
       <p className={styles.description}>{project.description}</p>
 
+      {project.image && (
+        <div className={styles.previewFrame}>
+          <img
+            src={project.image.src}
+            alt={project.image.alt}
+            width={project.image.width}
+            height={project.image.height}
+            loading="lazy"
+            decoding="async"
+            className={styles.previewImage}
+          />
+        </div>
+      )}
+
       <ul className={styles.highlights}>
         {project.highlights.map((item) => (
           <li key={item} className={styles.highlightItem}>
